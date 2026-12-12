@@ -111,8 +111,6 @@ with st.sidebar:
     )
     st.markdown("**Đánh giá 2 lớp:** Lớp 1 – mô hình ML (DTI, trễ hạn, thông tin tùy chọn); "
                 "Lớp 2 – luật tài chính (dòng tiền dư, DTI). Mức cuối = mức cao hơn của 2 lớp.")
-    st.warning("Giới hạn: mô hình huấn luyện trên dữ liệu Mỹ, chưa kiểm thử trên dữ liệu Việt Nam; "
-               "DebtRatio gốc không trùng hoàn toàn với DTI.")
 
 # ---------------- Tiêu đề ----------------
 st.title("🛡️ DebtGuard AI")
@@ -309,8 +307,3 @@ a2.download_button("⬇️ Tải file lịch nhắc .ics (hằng tháng)", build
 a3.download_button("⬇️ Tải bản tóm tắt (.txt)", summary, file_name="debtguard_tom_tat.txt",
                    mime="text/plain", on_click="ignore", width="stretch")
 
-st.divider()
-st.caption("⚠️ **Miễn trừ trách nhiệm:** DebtGuard AI là sản phẩm mẫu phục vụ cuộc thi AIC 2026. Kết quả chỉ mang "
-           "tính tham khảo, không phải quyết định tín dụng hay tư vấn tài chính. Mô hình huấn luyện trên dữ liệu công "
-           "khai Give Me Some Credit (Kaggle, 2011); ngưỡng luật tài chính là giả định của nhóm. Không thu thập thông "
-           "tin định danh, không lưu dữ liệu nhập.")

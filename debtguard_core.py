@@ -1,9 +1,9 @@
 """DebtGuard AI – logic lõi: chỉ số tài chính, luật cảnh báo (Lớp 2), kết hợp với ML (Lớp 1),
 khuyến nghị, Google Calendar và file .ics. Không phụ thuộc Streamlit để dễ kiểm thử."""
+import hashlib
 import math
-import uuid
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 from urllib.parse import urlencode
 
 LEVELS = ["XANH", "VÀNG", "ĐỎ"]
@@ -124,12 +124,28 @@ def _ics_escape(s):
     return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
 
+def _ics_fold(line):
+    """Gấp dòng dài > 75 octet theo RFC 5545 (không cắt giữa ký tự UTF-8)."""
+    out, cur = [], ""
+    for ch in line:
+        limit = 75 if not out else 74  # dòng tiếp theo bắt đầu bằng 1 dấu cách
+        if len((cur + ch).encode("utf-8")) > limit:
+            out.append(cur)
+            cur = ""
+        cur += ch
+    out.append(cur)
+    return "\r\n ".join(out)
+
+
 def build_ics(title, remind_date: date, details, months=12):
-    now = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    # Nội dung tất định (UID theo hash, DTSTAMP theo ngày nhắc) để file không đổi giữa các lần chạy lại
+    # của Streamlit → link tải luôn hợp lệ.
+    now = f"{remind_date:%Y%m%d}T000000Z"
+    uid = hashlib.sha1(f"{title}|{remind_date}|{details}|{months}".encode("utf-8")).hexdigest()[:24]
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DebtGuard AI//MVP//VI", "CALSCALE:GREGORIAN",
         "BEGIN:VEVENT",
-        f"UID:{uuid.uuid4()}@debtguard",
+        f"UID:{uid}@debtguard",
         f"DTSTAMP:{now}",
         f"DTSTART;VALUE=DATE:{remind_date:%Y%m%d}",
         f"DTEND;VALUE=DATE:{remind_date + timedelta(days=1):%Y%m%d}",
@@ -140,4 +156,4 @@ def build_ics(title, remind_date: date, details, months=12):
         "TRIGGER:PT8H", "END:VALARM",  # nhắc lúc 8h sáng ngày nhắc
         "END:VEVENT", "END:VCALENDAR",
     ]
-    return "\r\n".join(lines) + "\r\n"
+    return "\r\n".join(_ics_fold(l) for l in lines) + "\r\n"

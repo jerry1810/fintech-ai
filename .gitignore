@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dữ liệu thô – không commit (xem README để tải)
+*.csv
+!metrics.csv
+!metrics_all.csv
+!reliability.csv
+data/
+*.zip
+
+# Bí mật / cấu hình cục bộ
+.env
+.streamlit/secrets.toml
+.DS_Store

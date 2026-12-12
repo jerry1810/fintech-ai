@@ -1,0 +1,61 @@
+{
+  "phien_ban_mo_hinh": "DebtGuard-XGBoost-v1",
+  "ngay_huan_luyen": "2026-12-12",
+  "mo_hinh_chon": "XGBoost",
+  "features": [
+    "dti",
+    "so_lan_tre_han",
+    "tuoi",
+    "so_nguoi_phu_thuoc",
+    "ty_le_han_muc_the"
+  ],
+  "feature_labels": {
+    "dti": "Tỷ lệ nợ/thu nhập (DTI)",
+    "so_lan_tre_han": "Số lần trễ hạn 24 tháng",
+    "tuoi": "Tuổi",
+    "so_nguoi_phu_thuoc": "Số người phụ thuộc",
+    "ty_le_han_muc_the": "Tỷ lệ hạn mức thẻ đã dùng"
+  },
+  "trung_vi": {
+    "dti": 0.293059126,
+    "so_lan_tre_han": 0.0,
+    "tuoi": 51.0,
+    "so_nguoi_phu_thuoc": 0.0,
+    "ty_le_han_muc_the": 0.176958067
+  },
+  "nguong_cat_ngoai_lai_p99": {
+    "dti": 3.216827929239991,
+    "ty_le_han_muc_the": 1.0847946072599997,
+    "so_lan_tre_han": 6.0
+  },
+  "nguong_ml": {
+    "t1_vang": 0.06639004498720169,
+    "t2_do": 0.1992882490158081
+  },
+  "nguong_luat": {
+    "dti_vang": 0.35,
+    "dti_do": 0.5,
+    "du_toi_thieu_ty_le": 0.1
+  },
+  "test": {
+    "ROC_AUC": 0.8419,
+    "PR_AUC": 0.3434,
+    "Recall_t1": 0.7765,
+    "Brier": 0.0531
+  },
+  "du_lieu": {
+    "so_dong_goc": 150000,
+    "ty_le_vo_no_goc": 0.06684,
+    "so_dong_sau_lam_sach": 118493,
+    "ty_le_vo_no_sau_lam_sach": 0.06928,
+    "nguon": "Give Me Some Credit (Kaggle, 2011)",
+    "chia": "Train/Validation/Test = 60/20/20 phân tầng",
+    "n_train": 71095,
+    "n_val": 23699,
+    "n_test": 23699
+  },
+  "versions": {
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1"
+  }
+}

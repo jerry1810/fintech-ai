@@ -111,8 +111,6 @@ with st.sidebar:
     )
     st.markdown("**Đánh giá 2 lớp:** Lớp 1 – mô hình ML (DTI, trễ hạn, thông tin tùy chọn); "
                 "Lớp 2 – luật tài chính (dòng tiền dư, DTI). Mức cuối = mức cao hơn của 2 lớp.")
-    st.warning("Giới hạn: mô hình huấn luyện trên dữ liệu Mỹ, chưa kiểm thử trên dữ liệu Việt Nam; "
-               "DebtRatio gốc không trùng hoàn toàn với DTI.")
 
 # ---------------- Tiêu đề ----------------
 st.title("🛡️ DebtGuard AI")
@@ -262,8 +260,10 @@ with st.container(border=True):
                 f"{ICONS[sim['final']]} {LEVELS[sim['final']]}</div>", unsafe_allow_html=True)
     m2.metric("Dòng tiền dư mới", fmt_tr(sim["r"].du),
               None if abs(sim["r"].du - r.du) < 1e-9 else f"{fmt_tr(sim['r'].du - r.du)}")
-    m3.metric("DTI mới", f"{sim['r'].dti:.0%}", f"{(sim['r'].dti - r.dti) * 100:+.0f} điểm %", delta_color="inverse")
-    m4.metric("Xác suất ML mới", f"{sim['p']:.1%}", f"{(sim['p'] - res['p']) * 100:+.1f} điểm %",
+    d_dti = round((sim["r"].dti - r.dti) * 100)
+    d_p = round((sim["p"] - res["p"]) * 100, 1)
+    m3.metric("DTI mới", f"{sim['r'].dti:.0%}", None if d_dti == 0 else f"{d_dti:+.0f} điểm %", delta_color="inverse")
+    m4.metric("Xác suất ML mới", f"{sim['p']:.1%}", None if d_p == 0 else f"{d_p:+.1f} điểm %",
               delta_color="inverse")
     st.caption("Lưu ý: cắt chi tiêu chỉ thay đổi Lớp 2 (bộ dữ liệu huấn luyện không có biến chi tiêu); "
                "giảm nợ mới làm thay đổi DTI và xác suất của mô hình ML.")
@@ -303,12 +303,7 @@ summary = "\n".join([
 a1, a2, a3 = st.columns(3)
 a1.link_button("📅 Mở Google Calendar", google_calendar_url(title, remind, details), width="stretch")
 a2.download_button("⬇️ Tải file lịch nhắc .ics (hằng tháng)", build_ics(title, remind, details),
-                   file_name="debtguard_nhac_tra_no.ics", mime="text/calendar", width="stretch")
+                   file_name="debtguard_nhac_tra_no.ics", mime="text/calendar", on_click="ignore", width="stretch")
 a3.download_button("⬇️ Tải bản tóm tắt (.txt)", summary, file_name="debtguard_tom_tat.txt",
-                   mime="text/plain", width="stretch")
+                   mime="text/plain", on_click="ignore", width="stretch")
 
-st.divider()
-st.caption("⚠️ **Miễn trừ trách nhiệm:** DebtGuard AI là sản phẩm mẫu phục vụ cuộc thi AIC 2026. Kết quả chỉ mang "
-           "tính tham khảo, không phải quyết định tín dụng hay tư vấn tài chính. Mô hình huấn luyện trên dữ liệu công "
-           "khai Give Me Some Credit (Kaggle, 2011); ngưỡng luật tài chính là giả định của nhóm. Không thu thập thông "
-           "tin định danh, không lưu dữ liệu nhập.")
